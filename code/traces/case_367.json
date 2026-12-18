@@ -1,0 +1,52 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "decision_deadline": "2026-06-05",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_12",
+      "scope_id": "scope_880",
+      "eligible": true,
+      "effective_cap_usd": "65.0",
+      "primary_status": "confirmed",
+      "primary_value": "8.16",
+      "secondary_status": "confirmed",
+      "secondary_value": "6.45",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_13",
+      "scope_id": "scope_879",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "5.59",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.41",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope": {
+        "scope_id": "scope_880"
+      },
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": "65",
+  "llm_calls": []
+}

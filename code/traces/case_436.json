@@ -1,0 +1,52 @@
+{
+  "case_id": "case_436",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_67",
+      "scope_id": "scope_919",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "5.75",
+      "secondary_status": "confirmed",
+      "secondary_value": "5.56",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred."
+      ]
+    },
+    {
+      "ad_id": "ad_68",
+      "scope_id": "scope_920",
+      "eligible": true,
+      "effective_cap_usd": "72.0",
+      "primary_status": "confirmed",
+      "primary_value": "8.62",
+      "secondary_status": "confirmed",
+      "secondary_value": "6.35",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope": {
+        "scope_id": "scope_920"
+      },
+      "allocation_usd": 72
+    }
+  ],
+  "unallocated_budget_usd": "73",
+  "llm_calls": []
+}

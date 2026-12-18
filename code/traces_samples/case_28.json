@@ -1,0 +1,137 @@
+{
+  "case_id": "case_28",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-18",
+  "decision_deadline": "2026-05-21",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_127",
+      "scope_id": "scope_22",
+      "eligible": true,
+      "effective_cap_usd": "78.0",
+      "primary_status": "confirmed",
+      "primary_value": "2.78",
+      "secondary_status": "confirmed",
+      "secondary_value": "17.86",
+      "secondary_meets_limit": false,
+      "rejection_reasons": [
+        "Secondary metric 17.86% fails <= 9%."
+      ]
+    },
+    {
+      "ad_id": "ad_127",
+      "scope_id": "scope_81",
+      "eligible": true,
+      "effective_cap_usd": "76.0",
+      "primary_status": "confirmed",
+      "primary_value": "2.70",
+      "secondary_status": "confirmed",
+      "secondary_value": "4.76",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_128",
+      "scope_id": "scope_22",
+      "eligible": true,
+      "effective_cap_usd": "78.0",
+      "primary_status": "confirmed",
+      "primary_value": "4.10",
+      "secondary_status": "confirmed",
+      "secondary_value": "4.76",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_128",
+      "scope_id": "scope_81",
+      "eligible": true,
+      "effective_cap_usd": "76.0",
+      "primary_status": "confirmed",
+      "primary_value": "3.73",
+      "secondary_status": "confirmed",
+      "secondary_value": "18.52",
+      "secondary_meets_limit": false,
+      "rejection_reasons": [
+        "Secondary metric 18.52% fails <= 9%."
+      ]
+    },
+    {
+      "ad_id": "ad_129",
+      "scope_id": "scope_22",
+      "eligible": true,
+      "effective_cap_usd": "78.0",
+      "primary_status": "confirmed",
+      "primary_value": "4.77",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.14",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_129",
+      "scope_id": "scope_81",
+      "eligible": true,
+      "effective_cap_usd": "76.0",
+      "primary_status": "confirmed",
+      "primary_value": "4.93",
+      "secondary_status": "confirmed",
+      "secondary_value": "6.67",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_130",
+      "scope_id": "scope_22",
+      "eligible": true,
+      "effective_cap_usd": "78.0",
+      "primary_status": "confirmed",
+      "primary_value": "4.47",
+      "secondary_status": "pending",
+      "secondary_value": null,
+      "secondary_meets_limit": null,
+      "rejection_reasons": [
+        "Secondary metric status is pending."
+      ]
+    },
+    {
+      "ad_id": "ad_130",
+      "scope_id": "scope_81",
+      "eligible": true,
+      "effective_cap_usd": "76.0",
+      "primary_status": "confirmed",
+      "primary_value": "3.00",
+      "secondary_status": "pending",
+      "secondary_value": null,
+      "secondary_meets_limit": null,
+      "rejection_reasons": [
+        "Secondary metric status is pending."
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope": {
+        "scope_id": "scope_81"
+      },
+      "allocation_usd": 76
+    },
+    {
+      "ad_variant_id": "ad_128",
+      "scope": {
+        "scope_id": "scope_22"
+      },
+      "allocation_usd": 78
+    }
+  ],
+  "unallocated_budget_usd": "23",
+  "llm_calls": []
+}

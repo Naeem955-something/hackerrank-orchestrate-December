@@ -1,0 +1,52 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "decision_deadline": "2026-04-11",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_58",
+      "scope_id": "scope_1031",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "4.90",
+      "secondary_status": "confirmed",
+      "secondary_value": "8.75",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred."
+      ]
+    },
+    {
+      "ad_id": "ad_61",
+      "scope_id": "scope_1032",
+      "eligible": true,
+      "effective_cap_usd": "67.0",
+      "primary_status": "confirmed",
+      "primary_value": "7.17",
+      "secondary_status": "confirmed",
+      "secondary_value": "9.21",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope": {
+        "scope_id": "scope_1032"
+      },
+      "allocation_usd": 67
+    }
+  ],
+  "unallocated_budget_usd": "68",
+  "llm_calls": []
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "decision_deadline": "2026-10-10",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_135",
+      "scope_id": "scope_674",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "4.07",
+      "secondary_status": "confirmed",
+      "secondary_value": "9.72",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred."
+      ]
+    },
+    {
+      "ad_id": "ad_136",
+      "scope_id": "scope_675",
+      "eligible": true,
+      "effective_cap_usd": "62.0",
+      "primary_status": "confirmed",
+      "primary_value": "5.59",
+      "secondary_status": "confirmed",
+      "secondary_value": "10.34",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope": {
+        "scope_id": "scope_675"
+      },
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": "63",
+  "llm_calls": []
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget",
+      "proposed_ab_test",
+      "creative_inspection_and_citation"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_41",
+      "scope_id": "scope_1442",
+      "eligible": true,
+      "effective_cap_usd": "60.0",
+      "primary_status": "confirmed",
+      "primary_value": "4.63",
+      "secondary_status": "confirmed",
+      "secondary_value": "5.56",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_42",
+      "scope_id": "scope_1443",
+      "eligible": true,
+      "effective_cap_usd": "90.0",
+      "primary_status": "confirmed",
+      "primary_value": "6.79",
+      "secondary_status": "confirmed",
+      "secondary_value": "6.67",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_45",
+      "scope_id": "scope_1442",
+      "eligible": true,
+      "effective_cap_usd": null,
+      "primary_status": "confirmed",
+      "primary_value": "3.40",
+      "secondary_status": "confirmed",
+      "secondary_value": "15.00",
+      "secondary_meets_limit": false,
+      "rejection_reasons": [
+        "Secondary metric 15.00% fails <= 10%."
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope": {
+        "scope_id": "scope_1442"
+      },
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope": {
+        "scope_id": "scope_1443"
+      },
+      "allocation_usd": 90
+    }
+  ],
+  "unallocated_budget_usd": "10",
+  "llm_calls": []
+}

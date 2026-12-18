@@ -1,0 +1,52 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_41",
+      "scope_id": "scope_883",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "4.05",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.94",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred."
+      ]
+    },
+    {
+      "ad_id": "ad_42",
+      "scope_id": "scope_884",
+      "eligible": true,
+      "effective_cap_usd": "80.0",
+      "primary_status": "confirmed",
+      "primary_value": "5.67",
+      "secondary_status": "confirmed",
+      "secondary_value": "4.88",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope": {
+        "scope_id": "scope_884"
+      },
+      "allocation_usd": 80
+    }
+  ],
+  "unallocated_budget_usd": "80",
+  "llm_calls": []
+}

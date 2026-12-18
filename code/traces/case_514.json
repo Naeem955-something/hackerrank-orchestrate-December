@@ -1,0 +1,52 @@
+{
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_92",
+      "scope_id": "scope_982",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "4.10",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.41",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred."
+      ]
+    },
+    {
+      "ad_id": "ad_93",
+      "scope_id": "scope_983",
+      "eligible": true,
+      "effective_cap_usd": "62.0",
+      "primary_status": "confirmed",
+      "primary_value": "6.15",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.64",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_93",
+      "scope": {
+        "scope_id": "scope_983"
+      },
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": "63",
+  "llm_calls": []
+}

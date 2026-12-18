@@ -1,0 +1,11 @@
+{
+  "cases": 500,
+  "estimated_cost_usd": 0,
+  "input_tokens": 0,
+  "llm_calls": 0,
+  "mode": "offline-deterministic",
+  "note": "No LLM is called by this agent; cache replay is identity \u2014 reruns are byte-identical.",
+  "output_sha256": "e093daa22d93338cf142c89e550128e35800b42b07917ded86fe6199d199ca27",
+  "output_tokens": 0,
+  "requests_source": "marketing_requests.csv"
+}

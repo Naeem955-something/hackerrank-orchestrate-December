@@ -1,0 +1,52 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_46",
+      "scope_id": "scope_721",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "5.52",
+      "secondary_status": "confirmed",
+      "secondary_value": "5.56",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred."
+      ]
+    },
+    {
+      "ad_id": "ad_47",
+      "scope_id": "scope_722",
+      "eligible": true,
+      "effective_cap_usd": "60.0",
+      "primary_status": "confirmed",
+      "primary_value": "8.28",
+      "secondary_status": "confirmed",
+      "secondary_value": "5.73",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_47",
+      "scope": {
+        "scope_id": "scope_722"
+      },
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": "60",
+  "llm_calls": []
+}

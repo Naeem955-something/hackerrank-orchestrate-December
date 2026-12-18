@@ -1,0 +1,52 @@
+{
+  "case_id": "case_35",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-15",
+  "decision_deadline": "2026-04-19",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_75",
+      "scope_id": "scope_126",
+      "eligible": false,
+      "effective_cap_usd": "0",
+      "primary_status": "confirmed",
+      "primary_value": "3.00",
+      "secondary_status": "confirmed",
+      "secondary_value": "10.00",
+      "secondary_meets_limit": true,
+      "rejection_reasons": [
+        "The dealer on this route has no remaining eligible appointments."
+      ]
+    },
+    {
+      "ad_id": "ad_76",
+      "scope_id": "scope_126",
+      "eligible": true,
+      "effective_cap_usd": "50.0",
+      "primary_status": "confirmed",
+      "primary_value": "5.00",
+      "secondary_status": "confirmed",
+      "secondary_value": "10.00",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_76",
+      "scope": {
+        "scope_id": "scope_126"
+      },
+      "allocation_usd": 50
+    }
+  ],
+  "unallocated_budget_usd": "20",
+  "llm_calls": []
+}

@@ -1,0 +1,154 @@
+{
+  "case_id": "case_23",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-19",
+  "decision_deadline": "2026-07-20",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_101",
+      "scope_id": "scope_59",
+      "eligible": true,
+      "effective_cap_usd": "77.0",
+      "primary_status": "confirmed",
+      "primary_value": "5.77",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.14",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_101",
+      "scope_id": "scope_79",
+      "eligible": true,
+      "effective_cap_usd": "0.0",
+      "primary_status": "confirmed",
+      "primary_value": "5.33",
+      "secondary_status": "confirmed",
+      "secondary_value": "7.69",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_102",
+      "scope_id": "scope_59",
+      "eligible": true,
+      "effective_cap_usd": "77.0",
+      "primary_status": "confirmed",
+      "primary_value": "3.00",
+      "secondary_status": "confirmed",
+      "secondary_value": "19.35",
+      "secondary_meets_limit": false,
+      "rejection_reasons": [
+        "Secondary metric 19.35% fails <= 9%."
+      ]
+    },
+    {
+      "ad_id": "ad_102",
+      "scope_id": "scope_79",
+      "eligible": true,
+      "effective_cap_usd": "0.0",
+      "primary_status": "confirmed",
+      "primary_value": "3.50",
+      "secondary_status": "confirmed",
+      "secondary_value": "4.35",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_103",
+      "scope_id": "scope_59",
+      "eligible": true,
+      "effective_cap_usd": "77.0",
+      "primary_status": "confirmed",
+      "primary_value": "3.48",
+      "secondary_status": "confirmed",
+      "secondary_value": "4.55",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_103",
+      "scope_id": "scope_79",
+      "eligible": true,
+      "effective_cap_usd": "0.0",
+      "primary_status": "confirmed",
+      "primary_value": "4.94",
+      "secondary_status": "confirmed",
+      "secondary_value": "5.88",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_104",
+      "scope_id": "scope_59",
+      "eligible": true,
+      "effective_cap_usd": "77.0",
+      "primary_status": "confirmed",
+      "primary_value": "3.71",
+      "secondary_status": "pending",
+      "secondary_value": null,
+      "secondary_meets_limit": null,
+      "rejection_reasons": [
+        "Secondary metric status is pending."
+      ]
+    },
+    {
+      "ad_id": "ad_104",
+      "scope_id": "scope_79",
+      "eligible": true,
+      "effective_cap_usd": "0.0",
+      "primary_status": "confirmed",
+      "primary_value": "2.30",
+      "secondary_status": "confirmed",
+      "secondary_value": "17.86",
+      "secondary_meets_limit": false,
+      "rejection_reasons": [
+        "Secondary metric 17.86% fails <= 9%."
+      ]
+    },
+    {
+      "ad_id": "ad_106",
+      "scope_id": "scope_59",
+      "eligible": true,
+      "effective_cap_usd": "77.0",
+      "primary_status": "confirmed",
+      "primary_value": "5.40",
+      "secondary_status": "confirmed",
+      "secondary_value": "6.25",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_106",
+      "scope_id": "scope_79",
+      "eligible": true,
+      "effective_cap_usd": "0.0",
+      "primary_status": "confirmed",
+      "primary_value": "2.68",
+      "secondary_status": "pending",
+      "secondary_value": null,
+      "secondary_meets_limit": null,
+      "rejection_reasons": [
+        "Secondary metric status is pending."
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_103",
+      "scope": {
+        "scope_id": "scope_59"
+      },
+      "allocation_usd": 77
+    }
+  ],
+  "unallocated_budget_usd": "60",
+  "llm_calls": []
+}

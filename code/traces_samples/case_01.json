@@ -1,0 +1,89 @@
+{
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "intent": {
+    "allocation_mode": "greedy",
+    "min_confirmed_outcomes": null,
+    "checklist": [
+      "allocation_and_budget",
+      "analyzed_ab_comparison",
+      "proposed_ab_test",
+      "creative_inspection_and_citation",
+      "pending_vs_deadline_check"
+    ]
+  },
+  "candidates": [
+    {
+      "ad_id": "ad_12",
+      "scope_id": "scope_110",
+      "eligible": true,
+      "effective_cap_usd": "55.0",
+      "primary_status": "confirmed",
+      "primary_value": "9.00",
+      "secondary_status": "confirmed",
+      "secondary_value": "4.00",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    },
+    {
+      "ad_id": "ad_12",
+      "scope_id": "scope_29",
+      "eligible": true,
+      "effective_cap_usd": "110.0",
+      "primary_status": "confirmed",
+      "primary_value": "10.00",
+      "secondary_status": "pending",
+      "secondary_value": null,
+      "secondary_meets_limit": null,
+      "rejection_reasons": [
+        "Secondary metric status is pending."
+      ]
+    },
+    {
+      "ad_id": "ad_13",
+      "scope_id": "scope_110",
+      "eligible": true,
+      "effective_cap_usd": "70.0",
+      "primary_status": "confirmed",
+      "primary_value": "6.00",
+      "secondary_status": "confirmed",
+      "secondary_value": "12.00",
+      "secondary_meets_limit": false,
+      "rejection_reasons": [
+        "Secondary metric 12.00% fails <= 10.0%."
+      ]
+    },
+    {
+      "ad_id": "ad_13",
+      "scope_id": "scope_29",
+      "eligible": true,
+      "effective_cap_usd": "110.0",
+      "primary_status": "confirmed",
+      "primary_value": "6.00",
+      "secondary_status": "confirmed",
+      "secondary_value": "3.33",
+      "secondary_meets_limit": true,
+      "rejection_reasons": []
+    }
+  ],
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope": {
+        "scope_id": "scope_29"
+      },
+      "allocation_usd": 110
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope": {
+        "scope_id": "scope_110"
+      },
+      "allocation_usd": 55
+    }
+  ],
+  "unallocated_budget_usd": "15",
+  "llm_calls": []
+}
