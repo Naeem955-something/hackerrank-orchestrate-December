@@ -1,7 +1,7 @@
 # ARank — Deterministic Campaign Budget Agent
 
 <p align="center">
-  <a href="media/arank_showcase.mp4" title="Play the ARank showcase">
+  <a href="https://cdn.jsdelivr.net/gh/Naeem955-something/hackerrank-orchestrate-December@main/media/arank_showcase_web.mp4" title="Play the ARank showcase">
     <img src="media/arank_showcase_thumb.jpg"
          alt="Click to watch the ARank showcase (2:12, narrated)" width="820">
   </a>
@@ -10,13 +10,15 @@
 </p>
 
 <!--
-  Want the video to play INSIDE this README (a native inline player, no new
-  page)? One-time 30-second step:
+  The poster above opens a video/mp4 stream (served by jsDelivr) so the browser
+  plays it immediately. GitHub cannot play a committed .mp4 inline.
+
+  Want it to play INSIDE this README (native inline player, no new tab)?
+  One-time 30-second step:
     1. Open  media/arank_showcase_web.mp4  (it is under 10 MB).
     2. Drag it into any GitHub comment box and let it upload.
     3. Copy the  https://github.com/user-attachments/assets/...  link.
     4. Put that link on its own line, replacing the placeholder below.
-  GitHub will then render a real inline player right here.
 -->
 
 <!-- ▼▼ PASTE the user-attachments URL on the next line ▼▼ -->
