@@ -1,1 +1,0 @@
-﻿Golden Score (37 cases): alloc=37/37, unalloc=37/37, metrics=37/37, comparisons=37/37, creative_presence=37/37, mean_source_recall=0.949

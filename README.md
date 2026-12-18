@@ -1,27 +1,72 @@
 # ARank — Deterministic Campaign Budget Agent
 
-[![ARank showcase — click to watch the full demo](./media/arank_showcase_preview.gif)](./media/arank_showcase.mp4)
+<p align="center">
 
-▶ **[Watch the full 3-minute showcase (AI-narrated MP4)](./media/arank_showcase.mp4)** — real runs of the scored set, the strict golden scorer, the test suite, and the independent evaluator.
+<!--
+  ============================================================
+  ENABLE INLINE CLICK-TO-PLAY (one 30-second step, done once)
+  ============================================================
+  1. Open  media/arank_showcase_web.mp4  (it is under 10 MB).
+  2. Drag that file into any GitHub comment box and let it upload.
+  3. GitHub replaces it with a link like:
+         https://github.com/user-attachments/assets/xxxxxxxx
+  4. Paste that URL on its own line, replacing the placeholder
+     line directly below this comment.
 
-> **500 campaign plans · 37/37 golden decisions · 500/500 evaluator PASS · 0 LLM calls · $0 · byte-identical reruns**
+  GitHub then renders a real, inline video player right here —
+  readers just click play. (A committed .mp4 cannot play inline.)
+-->
 
-ARank decides, for each of 500 client requests, **which ads to fund, in which scopes, and how much** —
-optimizing the client's primary metric under a protected secondary limit, within a fixed budget, using
-only evidence available on or before the decision date. It is a fully deterministic, **no-LLM** pipeline
-(see [`code/README.md`](./code/README.md)): all money math uses `Decimal`, and every sentence is
-templated from record values, so reruns are byte-identical (`output.csv` sha256 is stable across runs).
+<!-- ▼▼ PASTE THE user-attachments URL ON THE NEXT LINE ▼▼ -->
+<!-- https://github.com/user-attachments/assets/REPLACE-ME -->
 
-### Showcase
+**[▶ Watch the 3-minute narrated showcase](./media/arank_showcase.mp4)** — real runs, no mock-ups.
 
-[![ARank showcase preview](./media/arank_showcase_preview.gif)](./media/arank_showcase.mp4)
+</p>
 
-The video shows **only real application behavior** — the terminal output in it was captured verbatim from
-running this project (the raw captures live in [`showcase/captures/`](./showcase/captures), and the
-renderer is [`showcase/render_video.py`](./showcase/render_video.py)).
+![plans](https://img.shields.io/badge/plans-500-46e3d0?style=flat-square)
+![LLM calls](https://img.shields.io/badge/LLM%20calls-0-46e3d0?style=flat-square)
+![cost](https://img.shields.io/badge/cost-%240-46e3d0?style=flat-square)
+![reproducible](https://img.shields.io/badge/reruns-byte--identical-8b5cf6?style=flat-square)
 
-<!-- Native, zero-click inline playback: drag media/arank_showcase.mp4 into a GitHub comment to obtain a
-     user-attachments URL, then paste that URL on its own line here. -->
+ARank answers one question across **500 client requests**: *which ads to fund, in which scopes, and exactly
+how much* — optimizing each client's metric under a protected limit, within budget, using only evidence
+available on or before the decision date. Fully deterministic, **no LLM**, `Decimal` money math.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["500 requests<br/>+ campaign briefs"] --> B["Parse intent"]
+    B --> C["Resolve evidence<br/>as of decision date"]
+    C --> D["Rank eligible<br/>candidates"]
+    D --> E["Allocate budget"]
+    E --> F{"Gate<br/>budget + limits hold?"}
+    F -->|yes| G["output.csv<br/>500 rows x 8 cols"]
+    F -->|no| D
+```
+
+## One decision, end to end
+
+```mermaid
+flowchart LR
+    R["case_36<br/>budget $125"] --> O["objective<br/>net_value"]
+    O --> S{"secondary<br/>late_gift_rate under 6%"}
+    S -->|pass| P["ad_09 @ scope_1379<br/>$125 · net_value $447<br/>3.61% ≤ 6%"]
+```
+
+## Results
+
+| Check | Result |
+| --- | --- |
+| Scored requests | 500 |
+| Strict golden scorer | 37 / 37 on every field |
+| Independent evaluator | 500 PASS · 0 warnings · 0 fail |
+| LLM calls · cost | 0 · $0 |
+| Reproducibility | identical `sha256` on every rerun |
+
+Every frame of the video is **real application output**; the verbatim terminal captures live in
+[`showcase/captures/`](./showcase/captures) and the renderer is [`showcase/render_video.py`](./showcase/render_video.py).
 
 ---
 

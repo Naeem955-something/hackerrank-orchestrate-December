@@ -147,6 +147,15 @@ def tw(d, s, f) -> float:
     return d.textlength(s, font=f)
 
 
+def clamp01(x: float) -> float:
+    return max(0.0, min(1.0, x))
+
+
+def ease_out(x: float) -> float:
+    x = clamp01(x)
+    return 1 - (1 - x) ** 3
+
+
 def round_rect(d, box, radius, fill=None, outline=None, width=2):
     d.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
 
@@ -252,106 +261,96 @@ SCENES = [
         },
     },
     {
-        "id": "s2", "type": "pipeline", "label": "Deterministic pipeline",
-        "voice": "The engine is a twelve stage deterministic pipeline. It ingests the requests, campaign briefs, "
-                 "and eight S Q Lite databases. A regex parser detects each client's intent. Evidence and limits "
-                 "resolve strictly as of the decision date. Metrics rank every eligible candidate, the allocator "
-                 "spends the budget, comparisons gate the result, and an assembler writes strict eight column "
-                 "output. No language model is ever called, so every rerun is byte identical.",
+        "id": "s2", "type": "flow", "label": "How a decision is made",
+        "voice": "Every request flows through the same deterministic path. ARank reads the request and brief, "
+                 "detects the client's intent, and resolves evidence and limits exactly as of the decision "
+                 "date. It ranks every eligible candidate, spends the budget, and gates the result. No "
+                 "language model is ever called, so every rerun is byte identical.",
         "data": {
-            "nodes": ["1  Ingest", "2  Parse", "3  Evidence", "4  Limits",
-                      "5  Metrics", "6  Allocate", "7  Comparisons", "8  Gate",
-                      "9  Assemble", "10  Validate", "11  Evaluate", "12  Trace"],
+            "title": "One deterministic path for every request",
+            "stages": ["Request", "Intent", "Evidence", "Rank", "Allocate", "Gate", "Plan"],
             "caption": "code/src  \u2014  C1 \u2192 C12  \u00b7  stdlib-first  \u00b7  Decimal money math",
         },
     },
     {
         "id": "s3", "type": "terminal", "label": "Run the scored set",
-        "voice": "One command runs the entire scored set. The agent reads all five hundred requests, resolves "
-                 "evidence as of each decision date, allocates the budget, and writes output dot C S V. Every row "
-                 "is then validated fail loud: budget reconciliation, eligibility, scope caps, and the as of "
-                 "cutoff. Here it wrote five hundred rows, validated true, with zero L L M calls.",
+        "voice": "One command runs all five hundred requests and writes output dot C S V. Every row is then "
+                 "validated fail loud: budget reconciliation, eligibility, scope caps, and the as of cutoff.",
         "data": {
             "title": "PowerShell \u2014 ARank scored run",
             "lines": [
                 ("cmd", "python code/main.py --offline"),
-                ("out", "Wrote 500 rows to output.csv (traces: code/traces, sha256:"),
-                ("out", "e093daa22d93338c..., validated: True, llm_calls: 0)"),
-                ("ok", "[OK] 500 rows written  \u00b7  8 columns  \u00b7  C10 validator: PASS"),
+                ("out", "Wrote 500 rows \u2192 output.csv   sha256: e093daa22d93338c..."),
+                ("ok", "[OK] validated: True    llm_calls: 0    C10 validator: PASS"),
             ],
             "typing": 26,
         },
     },
     {
-        "id": "s4", "type": "sha", "label": "Determinism",
-        "voice": "Determinism is enforced, not just promised. Running the agent twice produces the identical "
-                 "file. Both runs hash to e zero nine three d a a two. Byte identical across runs, because all "
-                 "money math uses Decimal and every sentence is templated from record values.",
+        "id": "s4", "type": "bars", "label": "Rank, then fund",
+        "voice": "Inside each decision, ARank ranks the eligible candidates by the client's own metric, like "
+                 "cost per outcome, then funds the best ones within the budget while protecting the protected "
+                 "secondary limit.",
+        "data": {
+            "title": "Ranking candidates, then funding the best",
+            "metric": "case_37  \u00b7  objective: cost_per_outcome  (lower is better)",
+            "rows": [
+                ("ad_98  \u00b7  scope_655", "$6.79", 0.95, True),
+                ("ad_97  \u00b7  scope_655", "$11.88", 0.58, False),
+                ("ad_98  \u00b7  scope_656", "$20.19", 0.30, False),
+            ],
+            "note": "best candidate funded first  \u00b7  budget $130 reconciled",
+        },
+    },
+    {
+        "id": "s5", "type": "sha", "label": "Determinism",
+        "voice": "Determinism is enforced, not promised. Running the agent twice produces the identical file, "
+                 "byte for byte.",
         "data": {
             "run1": "e093daa22d93338cf142c89e550128e35800b42b07917ded86fe6199d199ca27",
             "run2": "e093daa22d93338cf142c89e550128e35800b42b07917ded86fe6199d199ca27",
         },
     },
     {
-        "id": "s5", "type": "terminal", "label": "Golden scorer",
-        "voice": "Against the thirty seven sample plans supplied with the challenge, a strict golden scorer "
-                 "checks each decision field by field. Allocations, unallocated budget, decision metrics, "
-                 "comparisons, and creative presence all match thirty seven out of thirty seven, with a mean "
-                 "evidence recall of zero point nine four nine.",
+        "id": "s6", "type": "terminal", "label": "Golden scorer",
+        "voice": "Against the thirty seven sample plans, a strict scorer checks every decision field. "
+                 "Allocations, unallocated budget, metrics, comparisons, and creative presence all match "
+                 "thirty seven out of thirty seven.",
         "data": {
             "title": "PowerShell \u2014 strict golden scorer",
             "lines": [
                 ("cmd", "python -m src.scorer sample_candidate.csv --strict"),
-                ("out", "Golden Score (37 cases): alloc=37/37, unalloc=37/37,"),
-                ("out", "metrics=37/37, comparisons=37/37,"),
-                ("out", "creative_presence=37/37, mean_source_recall=0.949"),
+                ("out", "Golden Score (37 cases): alloc=37/37   unalloc=37/37"),
+                ("out", "metrics 37/37   comparisons 37/37   creative 37/37"),
                 ("ok", "[OK] exit 0 \u2014 every allocation matches the golden plans"),
             ],
             "typing": 30,
         },
     },
     {
-        "id": "s6", "type": "terminal", "label": "Test suite",
-        "voice": "The test suite covers the data layer and all three implementation phases. Twenty six tests, "
-                 "all passing.",
-        "data": {
-            "title": "PowerShell \u2014 pytest",
-            "lines": [
-                ("cmd", "python -m pytest tests -q"),
-                ("out", "..........................                          [100%]"),
-                ("ok", "26 passed in 2.11s"),
-            ],
-            "typing": 34,
-        },
-    },
-    {
         "id": "s7", "type": "terminal", "label": "Independent evaluator",
-        "voice": "Then an independent evaluator takes over. It is separate, stdlib only code that imports nothing "
-                 "from the agent, and it recomputes everything directly from the raw S Q Lite data. It re derives "
-                 "eligibility, version resolved caps, latest snapshot pooling, and the secondary limits from first "
-                 "principles. The verdict: five hundred pass, zero warnings, zero failures.",
+        "voice": "An independent evaluator, stdlib only and importing nothing from the agent, recomputes "
+                 "everything from the raw data. Five hundred pass, zero warnings, zero failures. The full "
+                 "suite of twenty six tests also passes.",
         "data": {
             "title": "PowerShell \u2014 independent evaluator (C11)",
             "lines": [
                 ("cmd", "python code/evaluation/main.py"),
                 ("out", "recomputing from raw SQLite  \u00b7  imports nothing from code/src"),
                 ("out", "PASS=500  PASS_WITH_WARNINGS=0  FAIL=0  (of 500)"),
-                ("ok", "[OK] 500 / 500 verdicts \u2014 independent re-derivation"),
+                ("ok", "[OK] 500 / 500 verdicts  \u00b7  pytest 26 passed"),
             ],
             "typing": 26,
         },
     },
     {
-        "id": "s8", "type": "output", "label": "Auditable plan",
-        "voice": "Every plan is traceable. Take case thirty six: a net value objective, a budget of one hundred "
-                 "twenty five dollars, protecting the late gift fulfillment rate under six percent. The plan funds "
-                 "ad zero nine in scope one three seven nine, cites the exact delivery, outcome, and secondary "
-                 "records, and explains the decision in a single sentence, all drawn from evidence available on or "
-                 "before the cutoff.",
+        "id": "s8", "type": "output", "label": "A plan you can audit",
+        "voice": "Every plan is traceable. Case thirty six funds ad zero nine in scope one three seven nine for "
+                 "one hundred twenty five dollars, cites the exact delivery, outcome, and secondary records, and "
+                 "explains the decision in a single sentence.",
         "data": {
             "rows": [
                 ("allocations_json", "ad_09 @ scope_1379  \u2192  $125"),
-                ("unallocated_budget_usd", "0"),
                 ("primary", "net_value = 447 USD  (projected)"),
                 ("secondary", "late_gift_fulfillment_rate = 3.61%  \u2264 6%   meets_limit = true"),
                 ("evidence_refs_json", "8 traceable source_ids"),
@@ -364,8 +363,7 @@ SCENES = [
     {
         "id": "s9", "type": "outro", "label": "Closing",
         "voice": "ARank is deterministic, evidence bound, and reproducible. Five hundred campaign plans, zero "
-                 "model calls, zero dollars, and a byte identical output on every run. The complete source, per "
-                 "case traces, and evaluation reports live in the repository.",
+                 "model calls, zero dollars, and a byte identical output on every run.",
         "data": {
             "title": "ARank",
             "sub": "500 plans  \u00b7  0 LLM calls  \u00b7  $0  \u00b7  reproducible",
@@ -375,6 +373,63 @@ SCENES = [
 ]
 
 TOTAL = len(SCENES)
+
+
+def draw_flow(d, data, lt, sdur, t):
+    stages = data["stages"]
+    n = len(stages)
+    margin, gap = 120, 44
+    bw = (FRAME_W - 2 * margin - (n - 1) * gap) // n
+    bh, y = 156, 452
+    ymid = y + bh / 2
+    text(d, (FRAME_W / 2, 250), data["title"], font(F_SEMI, 46), TEXT, anchor="ma")
+    centers = [margin + i * (bw + gap) + bw / 2 for i in range(n)]
+    pkt = centers[0] + (centers[-1] - centers[0]) * ((lt / 7.0) % 1.0)
+    idx = sum(1 for c in centers if pkt >= c) - 1
+    for i in range(n - 1):
+        x1 = margin + i * (bw + gap) + bw
+        x2 = x1 + gap
+        col = CYAN if i < idx else (58, 70, 108)
+        d.line([(x1, ymid), (x2, ymid)], fill=col + (255,), width=5)
+        d.polygon([(x2, ymid), (x2 - 15, ymid - 9), (x2 - 15, ymid + 9)], fill=col + (255,))
+    for i, s in enumerate(stages):
+        bx = margin + i * (bw + gap)
+        lit = i <= idx
+        glow = 0.5 + 0.5 * math.sin(2 * math.pi * 0.6 * t - i * 0.5)
+        round_rect(d, [bx, y, bx + bw, y + bh], 20,
+                   fill=(16, 26, 46, 255) if lit else (12, 16, 32, 255),
+                   outline=(CYAN if lit else (48, 58, 92)) + (255,), width=3)
+        if lit:
+            round_rect(d, [bx, y, bx + bw, y + bh], 20, outline=CYAN + (int(110 * glow),), width=6)
+        text(d, (bx + bw / 2, y + 40), f"{i + 1:02d}", font(F_MONO_B, 26),
+             CYAN if lit else DIM, anchor="ma", shadow=False)
+        text(d, (bx + bw / 2, y + 92), s, font(F_SEMI, 34), TEXT if lit else DIM, anchor="ma")
+    for r, a in [(28, 55), (19, 120), (11, 220)]:
+        d.ellipse([pkt - r, ymid - r, pkt + r, ymid + r], fill=CYAN + (a,))
+    text(d, (FRAME_W / 2, y + bh + 96), data["caption"], font(F_MONO, 28), MUTED, anchor="ma")
+
+
+def draw_bars(d, data, lt, sdur, t):
+    text(d, (FRAME_W / 2, 214), data["title"], font(F_SEMI, 46), TEXT, anchor="ma")
+    text(d, (FRAME_W / 2, 278), data["metric"], font(F_MONO, 27), MUTED, anchor="ma", shadow=False)
+    x0, x1 = 150, FRAME_W - 160
+    maxw = x1 - x0
+    y, rowh = 400, 112
+    for i, (label, val, frac, hi) in enumerate(data["rows"]):
+        grow = ease_out(clamp01((lt - 0.4 - i * 0.35) / 0.9))
+        barw = maxw * frac * grow
+        col = GREEN if hi else VIOLET
+        text(d, (x0, y), label, font(F_SEMI, 32), TEXT if hi else MUTED, shadow=False)
+        text(d, (x1, y), val, font(F_MONO_B, 32), GREEN if hi else TEXT, anchor="ra", shadow=False)
+        round_rect(d, [x0, y + 48, x1, y + 92], 22, fill=(18, 24, 44, 255), outline=(50, 60, 96))
+        if barw > 4:
+            round_rect(d, [x0, y + 48, x0 + barw, y + 92], 22, fill=col + (235,))
+        if hi:
+            pulse = 0.5 + 0.5 * math.sin(2 * math.pi * 1.4 * t)
+            round_rect(d, [x0 - 4, y + 44, x0 + barw + 4, y + 96], 24,
+                       outline=GREEN + (150 + int(90 * pulse),), width=4)
+        y += rowh
+    text(d, (FRAME_W / 2, y + 26), data["note"], font(F_BODY, 30), MUTED, anchor="ma", shadow=False)
 
 
 def render_scene(frame, d, scene, lt, sdur, t_global):
@@ -394,30 +449,11 @@ def render_scene(frame, d, scene, lt, sdur, t_global):
             w = chip(d, x, y + 410, c, font(F_SEMI, 26), CYAN, (18, 30, 46))
             x += w + 18
 
-    elif kind == "pipeline":
-        text(d, (FRAME_W / 2, 170), "A twelve-stage deterministic pipeline", font(F_SEMI, 46), TEXT, anchor="ma")
-        cols, rows = 4, 3
-        bw, bh = 380, 130
-        gx, gy = 60, 60
-        total_w = cols * bw + (cols - 1) * gx
-        x0 = (FRAME_W - total_w) / 2
-        y0 = 300
-        active = int((lt / max(sdur, 0.1)) * (cols * rows + 4))
-        for i, name in enumerate(data["nodes"]):
-            r, c = divmod(i, cols)
-            bx = x0 + c * (bw + gx)
-            by = y0 + r * (bh + gy)
-            lit = i < active
-            glow = 0.5 + 0.5 * math.sin(2 * math.pi * 0.5 * t_global - i * 0.4)
-            outline = CYAN if lit else (48, 58, 92)
-            fill = (16, 26, 44, 255) if lit else (12, 16, 32, 255)
-            round_rect(d, [bx, by, bx + bw, by + bh], 18, fill=fill, outline=outline + (255,))
-            if lit:
-                round_rect(d, [bx, by, bx + bw, by + bh], 18, outline=CYAN + (int(120 * glow),))
-            text(d, (bx + 28, by + 26), name.split("  ")[0], font(F_MONO_B, 34), CYAN if lit else DIM, shadow=False)
-            text(d, (bx + 28, by + 74), name.split("  ")[1] if "  " in name else "", font(F_BODY, 30),
-                 TEXT if lit else DIM, shadow=False)
-        text(d, (FRAME_W / 2, y0 + rows * (bh + gy) + 20), data["caption"], font(F_MONO, 28), MUTED, anchor="ma")
+    elif kind == "flow":
+        draw_flow(d, data, lt, sdur, t_global)
+
+    elif kind == "bars":
+        draw_bars(d, data, lt, sdur, t_global)
 
     elif kind == "terminal":
         lines = data["lines"]
@@ -574,13 +610,29 @@ def main():
         draw_particles(d, t)
         render_scene(frame, d, SCENES[si], lt, sdur, t)
         frame.alpha_composite(scan)
+        fade = min(1.0, lt / 0.45) * min(1.0, (sdur - lt) / 0.4)
+        if fade < 1.0:
+            frame.alpha_composite(Image.new("RGBA", (FRAME_W, FRAME_H), (0, 0, 0, int((1 - fade) * 235))))
         proc.stdin.write(frame.convert("RGB").tobytes())
         if i % 300 == 0:
             print(f"  frame {i}/{total_frames}  ({100*i//total_frames}%)")
 
     proc.stdin.close()
     proc.wait()
-    print(f"Wrote {out_mp4}")
+    print(f"Wrote {out_mp4}  ({out_mp4.stat().st_size/1e6:.2f} MB)")
+
+    # small, web-safe copy for the GitHub drag-and-drop upload (< 10 MB)
+    web = ROOT / "arank_showcase_web.mp4"
+    for scale, crf in [("1920:-2", "28"), ("1600:-2", "27"), ("1280:-2", "26"), ("1280:-2", "28")]:
+        subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(out_mp4),
+                        "-vf", f"scale={scale}:flags=lanczos",
+                        "-c:v", "libx264", "-preset", "slow", "-crf", crf, "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(web)],
+                       check=True)
+        mb = web.stat().st_size / 1e6
+        print(f"  web copy scale={scale} crf={crf}: {mb:.2f} MB")
+        if mb < 9.5:
+            break
 
 
 if __name__ == "__main__":
