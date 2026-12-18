@@ -1,28 +1,26 @@
 # ARank — Deterministic Campaign Budget Agent
 
 <p align="center">
+  <a href="media/arank_showcase.mp4" title="Play the ARank showcase">
+    <img src="media/arank_showcase_thumb.jpg"
+         alt="Click to watch the ARank showcase (2:12, narrated)" width="820">
+  </a>
+  <br><br>
+  <b>▶ Click to watch the 2-minute narrated showcase</b> &nbsp;·&nbsp; real runs, no mock-ups
+</p>
 
 <!--
-  ============================================================
-  ENABLE INLINE CLICK-TO-PLAY (one 30-second step, done once)
-  ============================================================
-  1. Open  media/arank_showcase_web.mp4  (it is under 10 MB).
-  2. Drag that file into any GitHub comment box and let it upload.
-  3. GitHub replaces it with a link like:
-         https://github.com/user-attachments/assets/xxxxxxxx
-  4. Paste that URL on its own line, replacing the placeholder
-     line directly below this comment.
-
-  GitHub then renders a real, inline video player right here —
-  readers just click play. (A committed .mp4 cannot play inline.)
+  Want the video to play INSIDE this README (a native inline player, no new
+  page)? One-time 30-second step:
+    1. Open  media/arank_showcase_web.mp4  (it is under 10 MB).
+    2. Drag it into any GitHub comment box and let it upload.
+    3. Copy the  https://github.com/user-attachments/assets/...  link.
+    4. Put that link on its own line, replacing the placeholder below.
+  GitHub will then render a real inline player right here.
 -->
 
-<!-- ▼▼ PASTE THE user-attachments URL ON THE NEXT LINE ▼▼ -->
+<!-- ▼▼ PASTE the user-attachments URL on the next line ▼▼ -->
 <!-- https://github.com/user-attachments/assets/REPLACE-ME -->
-
-**[▶ Watch the 3-minute narrated showcase](./media/arank_showcase.mp4)** — real runs, no mock-ups.
-
-</p>
 
 ![plans](https://img.shields.io/badge/plans-500-46e3d0?style=flat-square)
 ![LLM calls](https://img.shields.io/badge/LLM%20calls-0-46e3d0?style=flat-square)
